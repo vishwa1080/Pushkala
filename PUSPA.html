@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday 💜</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: cursive;
+  background: linear-gradient(to bottom, #2e1065, #4c1d95, #1e1b4b);
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* Hero */
+#hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Title */
+h1 {
+  color: gold;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+/* Polaroid */
+.polaroid {
+  background: white;
+  padding: 10px 10px 20px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+  transform: rotate(-3deg);
+  transition: 0.3s;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.polaroid:hover {
+  transform: scale(1.05) rotate(0deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 5px;
+}
+
+.polaroid p {
+  color: #444;
+}
+
+/* Lantern */
+.lantern {
+  position: absolute;
+  width: 15px;
+  height: 25px;
+  background: gold;
+  border-radius: 5px;
+  animation: float 5s linear forwards;
+}
+
+@keyframes float {
+  from { transform: translateY(0); opacity: 1; }
+  to { transform: translateY(-600px); opacity: 0; }
+}
+
+/* Buttons */
+button {
+  margin: 20px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 25px;
+  background: gold;
+  color: purple;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* Glow effect */
+.glow {
+  background: radial-gradient(circle, #fde047, #facc15, #a16207) !important;
+}
+</style>
+</head>
+
+<body onclick="spawnLantern(event)">
+
+<!-- HERO -->
+<div id="hero">
+  <h1>🏰 Magic Tower</h1>
+  <button onclick="startMagic(event)">Let the Magic Begin ✨</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main" style="display:none;">
+
+<h1>✨ Happy Birthday ✨</h1>
+
+<p id="message"></p>
+
+<div class="gallery">
+  <div class="polaroid"><img src="images/1.jpg"><p>Memory 1</p></div>
+  <div class="polaroid"><img src="images/2.jpg"><p>Memory 2</p></div>
+  <div class="polaroid"><img src="images/3.jpg"><p>Memory 3</p></div>
+  <div class="polaroid"><img src="images/4.jpg"><p>Memory 4</p></div>
+  <div class="polaroid"><img src="images/5.jpg"><p>Memory 5</p></div>
+  <div class="polaroid"><img src="images/6.jpg"><p>Memory 6</p></div>
+</div>
+
+<button onclick="finale(event)">I See the Light ✨</button>
+
+</div>
+
+<script>
+const text = "On this special day, may your dreams glow as bright as lanterns in the sky. You deserve a lifetime of magic, adventure, and light 💛";
+let i = 0;
+
+/* Start */
+function startMagic(e) {
+  e.stopPropagation();
+  document.getElementById("hero").style.display = "none";
+  document.getElementById("main").style.display = "block";
+  typeWriter();
+}
+
+/* Typewriter */
+function typeWriter() {
+  if (i < text.length) {
+    document.getElementById("message").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typeWriter, 40);
+  }
+}
+
+/* Lantern click */
+function spawnLantern(e) {
+  let lantern = document.createElement("div");
+  lantern.className = "lantern";
+
+  lantern.style.left = e.clientX + "px";
+  lantern.style.top = e.clientY + "px";
+
+  document.body.appendChild(lantern);
+  setTimeout(() => lantern.remove(), 5000);
+}
+
+/* Final glow */
+function finale(e) {
+  e.stopPropagation();
+  document.body.classList.add("glow");
+
+  for (let i = 0; i < 40; i++) {
+    let spark = document.createElement("div");
+    spark.className = "lantern";
+    spark.style.background = "yellow";
+
+    spark.style.left = Math.random() * window.innerWidth + "px";
+    spark.style.top = window.innerHeight + "px";
+
+    document.body.appendChild(spark);
+    setTimeout(() => spark.remove(), 4000);
+  }
+}
+</script>
+
+</body>
+</html>
